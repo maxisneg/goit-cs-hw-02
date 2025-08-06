@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:14-alpine
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=hw02
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=567234
+    expose:
+      - 5432
+
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
